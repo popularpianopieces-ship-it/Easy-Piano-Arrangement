@@ -27,14 +27,6 @@
       background: rgba(99, 102, 241, 0.7);
     }
 
-    @keyframes stickerFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-    .sticker-bounce {
-      animation: stickerFloat 2s ease-in-out infinite;
-    }
-
     @media print {
       body.guest-no-print {
         display: none !important;
@@ -63,63 +55,70 @@
           </div>
         </div>
 
-        <div class="relative md:hidden">
-          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-emerald-500 text-slate-950 font-black text-[9px] uppercase px-1.5 py-0.2 rounded-full shadow-md z-10">
-            For Non-Subscribers ↓
-          </span>
+        <div class="flex items-center gap-2 md:hidden">
+          <button 
+            id="mobileLoginBtn"
+            onclick="openModal()" 
+            class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
+          >
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span id="mobileLoginBtnText">Log In</span>
+          </button>
           <button 
             id="mobileUnlockTriggerBtn"
             onclick="openBundleModal()" 
-            class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold text-xs uppercase px-3 py-1.5 rounded-full items-center gap-1.5 shadow-md active:scale-95 cursor-pointer"
+            class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold text-xs uppercase px-3 py-1.5 rounded-lg shadow-md active:scale-95 cursor-pointer flex items-center gap-1.5"
           >
             <i data-lucide="package-open" class="w-3.5 h-3.5 fill-slate-950"></i>
-            <span>Avail Bundle</span>
+            <span>Subscribe Here</span>
           </button>
         </div>
       </div>
 
-      <div id="headerActionsContainer" class="hidden flex-wrap items-center gap-2 w-full md:w-auto justify-start md:justify-end transition-opacity duration-300">
-        <div class="relative pt-2">
-          <div class="sticker-bounce absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center pointer-events-none">
-            <span class="bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-black text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-md border border-emerald-300 whitespace-nowrap">
-              For Non-Subscribers
-            </span>
-            <div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-emerald-400 -mt-0.5"></div>
+      <div id="headerActionsContainer" class="hidden flex-wrap items-center gap-2.5 w-full md:w-auto justify-start md:justify-end transition-opacity duration-300">
+        <!-- Prominent Member Verification Button -->
+        <div id="userStatusBadge" class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 p-1.5 rounded-xl text-xs font-medium">
+          <div class="flex items-center gap-1.5 px-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0" id="statusDot"></span>
+            <span id="userStatusText" class="text-slate-300 font-semibold">Guest</span>
           </div>
           <button 
-            id="availBundleHeaderBtn" 
-            onclick="openBundleModal()" 
-            class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-3 py-2 rounded-lg text-xs transition-all shadow-md active:scale-95 cursor-pointer ring-1 ring-amber-400/50"
+            id="loginBtn" 
+            onclick="openModal()" 
+            class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-3 py-1.5 rounded-lg shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
           >
-            <i data-lucide="package-open" class="w-4 h-4 fill-slate-950"></i>
-            <span>Avail Bundle Here</span>
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span>Subscriber Log In</span>
           </button>
         </div>
 
         <button 
-          id="newUploadsBtn" 
-          onclick="openNewUploadsModal()" 
-          class="flex items-center gap-1.5 bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 hover:text-white px-3 py-2 rounded-lg text-xs font-semibold transition-all shadow-sm cursor-pointer active:scale-95"
+          id="availBundleHeaderBtn" 
+          onclick="openBundleModal()" 
+          class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-md active:scale-95 cursor-pointer ring-1 ring-amber-400/50"
         >
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
-          <span>New Uploads</span>
-          <span id="newUploadsCountBadge" class="bg-indigo-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full hidden">0</span>
+          <i data-lucide="package-open" class="w-4 h-4 fill-slate-950"></i>
+          <span>Subscribe Here</span>
         </button>
 
         <button 
           id="tocBtn" 
           onclick="openTocModal()" 
-          class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white px-3 py-2 rounded-lg text-xs font-medium transition-all shadow-sm cursor-pointer active:scale-95"
+          class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white px-3 py-2 rounded-xl text-xs font-semibold transition-all shadow-sm cursor-pointer active:scale-95"
         >
           <i data-lucide="list-music" class="w-4 h-4 text-indigo-400"></i>
           <span>Table of Contents</span>
         </button>
 
-        <div id="userStatusBadge" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-2 rounded-lg text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-slate-500" id="statusDot"></span>
-          <span id="userStatusText" class="text-slate-300">Guest Access</span>
-          <button id="loginBtn" onclick="openModal()" class="ml-1 text-indigo-400 hover:text-indigo-300 underline font-semibold cursor-pointer">Log In</button>
-        </div>
+        <button 
+          id="newUploadsBtn" 
+          onclick="openNewUploadsModal()" 
+          class="flex items-center gap-1.5 bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 hover:text-white px-3 py-2 rounded-xl text-xs font-semibold transition-all shadow-sm cursor-pointer active:scale-95"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          <span>New</span>
+          <span id="newUploadsCountBadge" class="bg-indigo-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full hidden">0</span>
+        </button>
 
         <div class="relative w-full sm:w-48">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
@@ -127,7 +126,7 @@
             type="text" 
             id="searchInput" 
             placeholder="Search sheets ..." 
-            class="w-full bg-slate-800 text-slate-100 placeholder-slate-400 text-xs sm:text-sm rounded-lg pl-9 pr-4 py-2 border border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+            class="w-full bg-slate-800 text-slate-100 placeholder-slate-400 text-xs sm:text-sm rounded-xl pl-9 pr-4 py-2 border border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
           />
         </div>
       </div>
@@ -174,13 +173,13 @@
 
     <div id="statusMessage" class="flex flex-col items-center justify-center py-24 text-center">
       <div class="animate-spin rounded-full h-10 w-10 border-2 border-indigo-500 border-t-transparent mb-4"></div>
-      <p class="text-slate-400 text-sm font-medium">Scanning piano sheets archive...</p>
+      <p class="text-slate-400 text-sm font-medium">Loading piano sheets library...</p>
     </div>
     
     <div id="sheetsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 hidden"></div>
   </main>
 
-  <!-- Mobile Floating Sticky Bar (Bundle Only) -->
+  <!-- Mobile Floating Sticky Bar (Subscribe Here Only) -->
   <div id="guestStickyBar" class="hidden fixed bottom-0 inset-x-0 bg-slate-950/95 border-t border-indigo-500/30 backdrop-blur-md z-40 py-2.5 px-4 items-center justify-between sm:hidden shadow-2xl transition-transform duration-300">
     <div class="flex flex-col pr-2">
       <span class="text-xs font-bold text-white flex items-center gap-1">
@@ -190,13 +189,13 @@
       <span class="text-[10px] text-slate-400">Instant Digital Bundles</span>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <button onclick="openNewUploadsModal()" class="bg-indigo-600/30 border border-indigo-400/50 text-indigo-300 font-bold text-[11px] uppercase px-2.5 py-1.5 rounded-lg active:scale-95 transition-all flex items-center gap-1">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-        <span>New</span>
+      <button onclick="openModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] px-3 py-1.5 rounded-lg active:scale-95 transition-all flex items-center gap-1">
+        <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+        <span>Log In</span>
       </button>
       <button onclick="openBundleModal()" class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold text-[11px] uppercase px-3 py-1.5 rounded-lg shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer">
         <i data-lucide="package-open" class="w-3.5 h-3.5 fill-slate-950"></i>
-        <span>Avail Bundle</span>
+        <span>Subscribe Here</span>
       </button>
     </div>
   </div>
@@ -304,13 +303,13 @@
           <p class="text-xs text-slate-300 mt-1">Comment <strong class="text-amber-300">"I want to avail a songbook"</strong> in the comments section to request your custom songbook.</p>
         </a>
 
-        <!-- Option 2: Avail Ready-Made Bundle on Ko-fi -->
+        <!-- Option 2: Subscribe Here on Ko-fi -->
         <button type="button" onclick="closeSongbookCheckoutModal(); openBundleModal();" class="w-full p-3.5 bg-slate-900 hover:bg-slate-950 border border-emerald-500/50 rounded-xl transition-all shadow text-left cursor-pointer">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Option 2: Avail Ready-Made Bundle</span>
+            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Option 2: Subscribe Here</span>
             <span class="text-xs font-extrabold text-slate-950 bg-emerald-400 px-2 py-0.5 rounded-full">Ko-fi</span>
           </div>
-          <p class="text-xs text-slate-300 mt-1">Pick a pre-compiled songbook bundle directly from Ko-fi.</p>
+          <p class="text-xs text-slate-300 mt-1">Choose a Monthly subscription or Lifetime Access on Ko-fi.</p>
         </button>
       </div>
 
@@ -325,15 +324,15 @@
     </div>
   </div>
 
-  <!-- Bundle Modal (6 Months vs Lifetime Access Only) -->
+  <!-- Bundle Modal (Monthly Subscription vs Lifetime Access Only) -->
   <div id="bundleModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="handleBackdropClick(event, 'bundleModal')">
     <div class="bg-slate-800 border border-amber-500/40 rounded-2xl p-5 sm:p-6 w-full max-w-2xl shadow-2xl relative">
       <div class="flex items-center justify-between pb-3.5 border-b border-slate-700/80 mb-4">
         <div class="flex items-center gap-2.5">
           <div class="p-2 bg-amber-500/20 text-amber-400 rounded-lg border border-amber-500/30"><i data-lucide="package-open" class="w-5 h-5"></i></div>
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-white leading-tight">Avail Bundle Access</h3>
-            <p class="text-xs text-slate-400">Would you like 6 Months Access or Lifetime Access?</p>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-tight">Subscribe Here</h3>
+            <p class="text-xs text-slate-400">Would you like a Monthly subscription or Lifetime Access?</p>
           </div>
         </div>
         <button onclick="closeBundleModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -341,7 +340,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a 
-          href="https://ko-fi.com/s/4da63edf55" 
+          href="https://ko-fi.com/popularpianopieces/tiers" 
           target="_blank" 
           rel="noopener noreferrer" 
           class="p-4 rounded-xl border border-indigo-400/60 bg-slate-900/95 hover:bg-slate-950 hover:border-indigo-300 transition-all shadow-md flex flex-col justify-between group"
@@ -349,14 +348,14 @@
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300 bg-indigo-500/20 border border-indigo-400/30 px-2 py-0.5 rounded-full">Option 1</span>
-              <span class="text-[11px] font-bold text-indigo-300">6 Months</span>
+              <span class="text-[11px] font-bold text-indigo-300">Monthly</span>
             </div>
-            <h4 class="text-base font-bold text-white group-hover:text-indigo-200 transition-colors">6 Months Access</h4>
-            <p class="text-xs text-slate-400 mt-1">Get 6 months of access to the piano sheet music bundle on Ko-fi.</p>
+            <h4 class="text-base font-bold text-white group-hover:text-indigo-200 transition-colors">Monthly subscription</h4>
+            <p class="text-xs text-slate-400 mt-1">View monthly membership tiers for the piano sheet music library on Ko-fi.</p>
           </div>
           <div class="mt-4 w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider rounded-lg flex items-center justify-center gap-1.5 transition-all">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            <span>6 Months Access</span>
+            <span>Monthly subscription</span>
           </div>
         </a>
 
@@ -380,6 +379,10 @@
           </div>
         </a>
       </div>
+
+      <p class="mt-4 pt-3 border-t border-slate-700/70 text-center text-xs font-medium text-slate-300">
+        Leave Comments to the Facebook Post for Free Sheets
+      </p>
     </div>
   </div>
 
@@ -425,26 +428,64 @@
     </div>
   </div>
 
-  <!-- Login Modal -->
-  <div id="loginModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="handleBackdropClick(event, 'loginModal')">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-7 w-full max-w-lg shadow-2xl relative">
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <!-- Senior-Friendly Login Modal with Explicit Meta Email Notice -->
+  <div id="loginModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="handleBackdropClick(event, 'loginModal')">
+    <div class="bg-slate-800 border border-indigo-500/40 rounded-2xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      
       <div class="text-center mb-5">
-        <div class="w-11 h-11 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mx-auto mb-2 border border-amber-500/30"><i data-lucide="user-check" class="w-5 h-5"></i></div>
-        <h3 class="text-lg sm:text-xl font-bold text-white">Member & Buyer Verification</h3>
-        <p class="text-xs text-slate-300 mt-1">Enter your registered email address to unlock unlimited downloads:</p>
-      </div>
-      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
-        <div>
-          <input type="email" id="emailInput" required placeholder="Enter your email address..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"/>
+        <div class="w-12 h-12 bg-indigo-600/20 text-indigo-400 rounded-full flex items-center justify-center mx-auto mb-3 border border-indigo-500/30">
+          <i data-lucide="user-check" class="w-6 h-6"></i>
         </div>
-        <div id="loginError" class="text-red-400 text-xs hidden bg-red-500/10 border border-red-500/20 p-2 rounded-lg">Email not found in verified records. Please check spelling or avail a bundle.</div>
-        <button type="submit" id="verifySubmitBtn" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-md"><span>Verify & Unlock Library</span></button>
+        <h3 class="text-xl font-bold text-white">Subscriber & Buyer Log In</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Enter your registered email below to unlock full sheets and print-ready downloads:</p>
+      </div>
+
+      <!-- Explicit Note for Meta / Facebook Subscribers -->
+      <div class="bg-indigo-950/60 border border-indigo-500/40 rounded-xl p-3.5 mb-4 text-left flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-indigo-400 shrink-0 mt-0.5"></i>
+        <div class="text-xs text-indigo-200 leading-relaxed">
+          <strong class="text-white block font-bold mb-0.5">Note for Meta / Facebook Subscribers:</strong>
+          Please enter the <strong>exact email address</strong> you registered when you subscribed to Meta on Facebook.
+        </div>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label for="emailInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Registered Email Address:</label>
+          <input 
+            type="email" 
+            id="emailInput" 
+            required 
+            placeholder="example@gmail.com" 
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+          />
+        </div>
+
+        <div id="loginError" class="text-red-400 text-xs sm:text-sm hidden bg-red-500/10 border border-red-500/20 p-3 rounded-xl leading-relaxed">
+          Email not found in verified subscriber records. Please double-check spelling or enter the email tied to your Meta subscription.
+        </div>
+
+        <button 
+          type="submit" 
+          id="verifySubmitBtn" 
+          class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-lg"
+        >
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          <span>Log In & Unlock Sheet Music</span>
+        </button>
+
         <div class="text-center pt-2">
-          <button type="button" onclick="closeModal(); openBundleModal();" class="text-xs text-amber-400 hover:underline inline-flex items-center gap-1 font-semibold"><i data-lucide="package-open" class="w-3.5 h-3.5"></i><span>Looking for a bundle? Click here to avail.</span></button>
+          <button type="button" onclick="closeModal(); openBundleModal();" class="text-xs text-amber-400 hover:underline inline-flex items-center gap-1 font-semibold cursor-pointer">
+            <i data-lucide="package-open" class="w-3.5 h-3.5"></i>
+            <span>Not a subscriber yet? Click here to subscribe.</span>
+          </button>
         </div>
       </form>
-      <p class="text-[11px] text-center text-slate-500 mt-4 border-t border-slate-700/60 pt-3">Need assistance? Email us: <a href="mailto:popularpianopieces@gmail.com" class="text-indigo-400 hover:underline">popularpianopieces@gmail.com</a></p>
+
+      <p class="text-xs text-center text-slate-400 mt-5 border-t border-slate-700/60 pt-3">
+        Need assistance? Email: <a href="mailto:popularpianopieces@gmail.com" class="text-indigo-400 font-semibold hover:underline">popularpianopieces@gmail.com</a>
+      </p>
     </div>
   </div>
 
@@ -468,7 +509,7 @@
     let selectedLetterFilter = "ALL";
     let selectedSongbookIds = new Set();
     
-    // HARDCODED TO 0: Meta subscriptions completely terminated
+    // HARDCODED TO 0: Meta subscriptions completely terminated locally
     const metaMode = 0;
 
     function initGenreRotator() {
@@ -552,14 +593,14 @@
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50";
         if (text) {
           text.className = "text-xs font-semibold text-emerald-400";
-          text.innerText = "Verified Subscriber: Full Print & Download Unlocked (No Watermarks)";
+          text.innerText = "Verified Subscriber: Full Print & Download Unlocked";
         }
         if (btnText) btnText.innerText = "Generate & Download Print Ready PDF";
       } else {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
         if (text) {
           text.className = "text-xs font-semibold text-amber-300";
-          text.innerText = "Guest Testing Enabled (All Pages Watermarked & Lower Halves Covered)";
+          text.innerText = "Guest Testing Enabled (Watermarked Preview)";
         }
         if (btnText) btnText.innerText = "Create & View Songbook";
       }
@@ -821,7 +862,7 @@
               newPage.drawText(blockNotice1, { x: (LETTER_WIDTH - text1W) / 2, y: margin + 12 + (bottomHalfHeight / 2) + 8, size: 10, font: fontBold, color: rgb(0.8, 0.2, 0.2) });
               newPage.drawText(blockNotice2, { x: (LETTER_WIDTH - text2W) / 2, y: margin + 12 + (bottomHalfHeight / 2) - 8, size: 8.5, font: fontRegular, color: rgb(0.35, 0.4, 0.45) });
 
-              newPage.drawText("PREVIEW ONLY • AVAIL BUNDLE TO PRINT", { x: 80, y: 540, size: 20, font: fontBold, color: rgb(0.85, 0.25, 0.25), rotate: degrees(28), opacity: 0.28 });
+              newPage.drawText("PREVIEW ONLY • SUBSCRIBE TO PRINT", { x: 80, y: 540, size: 20, font: fontBold, color: rgb(0.85, 0.25, 0.25), rotate: degrees(28), opacity: 0.28 });
             }
 
             newPage.drawText(entry.title, { x: margin, y: 20, size: 8, font: fontBold, color: rgb(0.35, 0.4, 0.45) });
@@ -1034,7 +1075,7 @@
           updateSongbookModalStatusUI();
         } else {
           if (!isAutoLogin) {
-            errorDiv.innerText = "Email not found in verified records. Please check spelling or avail a bundle.";
+            errorDiv.innerText = "Email not found in verified subscriber records. Please double-check spelling or enter the email tied to your Meta subscription.";
             errorDiv.classList.remove('hidden');
           } else {
             localStorage.removeItem('user_buyer_email');
@@ -1043,13 +1084,14 @@
         }
       } catch (err) {
         if (!isAutoLogin) {
-          errorDiv.innerText = "Verification failed. Please check network connection.";
+          errorDiv.innerText = "Verification failed. Please check your network connection and try again.";
           errorDiv.classList.remove('hidden');
         }
       } finally {
         if (!isAutoLogin && submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>Verify & Unlock Library</span>`;
+          submitBtn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Log In & Unlock Sheet Music</span>`;
+          lucide.createIcons();
         }
       }
     }
@@ -1065,16 +1107,23 @@
       const statusDot = document.getElementById('statusDot');
       const statusText = document.getElementById('userStatusText');
       const loginBtn = document.getElementById('loginBtn');
+      const mobileLoginBtnText = document.getElementById('mobileLoginBtnText');
+      const mobileLoginBtn = document.getElementById('mobileLoginBtn');
       const availBundleHeaderBtn = document.getElementById('availBundleHeaderBtn');
       const mobileUnlockTriggerBtn = document.getElementById('mobileUnlockTriggerBtn');
       const guestStickyBar = document.getElementById('guestStickyBar');
 
       if (isFullAccess) {
-        statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50";
-        statusText.innerText = `Full Access: ${email}`;
-        statusText.className = "text-emerald-400 font-semibold";
-        loginBtn.innerText = "Log Out";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50";
+        statusText.innerText = email.length > 20 ? email.substring(0, 18) + '...' : email;
+        statusText.className = "text-emerald-400 font-bold truncate max-w-[140px]";
+        
+        loginBtn.innerHTML = `<i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Log Out</span>`;
+        loginBtn.className = "bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold px-3 py-1.5 rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 text-xs";
         loginBtn.onclick = handleLogout;
+
+        if (mobileLoginBtnText) mobileLoginBtnText.innerText = "Log Out";
+        if (mobileLoginBtn) mobileLoginBtn.onclick = handleLogout;
 
         if (mobileUnlockTriggerBtn) mobileUnlockTriggerBtn.classList.add('hidden');
         if (guestStickyBar) {
@@ -1082,11 +1131,16 @@
           guestStickyBar.classList.remove('flex');
         }
       } else {
-        statusDot.className = "w-2 h-2 rounded-full bg-slate-500";
-        statusText.innerText = userMembershipStatus === "expired" ? "Access Expired" : (userMembershipStatus === "limit_reached" ? "Limit Reached" : "Guest Access");
-        statusText.className = userMembershipStatus === "expired" || userMembershipStatus === "limit_reached" ? "text-red-400 font-medium" : "text-slate-300";
-        loginBtn.innerText = "Log In";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+        statusText.innerText = userMembershipStatus === "expired" ? "Expired" : (userMembershipStatus === "limit_reached" ? "Limit Met" : "Guest");
+        statusText.className = userMembershipStatus === "expired" || userMembershipStatus === "limit_reached" ? "text-red-400 font-bold" : "text-slate-300 font-semibold";
+        
+        loginBtn.innerHTML = `<i data-lucide="log-in" class="w-3.5 h-3.5"></i><span>Subscriber Log In</span>`;
+        loginBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-3 py-1.5 rounded-lg shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 text-xs";
         loginBtn.onclick = openModal;
+
+        if (mobileLoginBtnText) mobileLoginBtnText.innerText = "Log In";
+        if (mobileLoginBtn) mobileLoginBtn.onclick = openModal;
 
         if (allFiles.length > 0) {
           if (availBundleHeaderBtn) availBundleHeaderBtn.classList.remove('hidden');
@@ -1097,6 +1151,7 @@
           }
         }
       }
+      lucide.createIcons();
     }
 
     async function scanFolderDeep(folderId, isParentOpm = false) {
@@ -1184,7 +1239,7 @@
           dateLabel = `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
         }
 
-        let guestActionBtn = `<button onclick="openBundleModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-lg shadow-md transition-all cursor-pointer active:scale-95" title="Avail Bundle"><i data-lucide="package-open" class="w-3.5 h-3.5 fill-slate-950"></i><span>Avail Bundle</span></button>`;
+        let guestActionBtn = `<button onclick="openBundleModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-lg shadow-md transition-all cursor-pointer active:scale-95" title="Subscribe Here"><i data-lucide="package-open" class="w-3.5 h-3.5 fill-slate-950"></i><span>Subscribe Here</span></button>`;
 
         return `
           <div class="py-3 px-3.5 flex items-center justify-between gap-3.5 hover:bg-slate-700/30 rounded-xl transition-all border border-slate-700/50 bg-slate-900/50">
@@ -1199,7 +1254,7 @@
                 <p class="text-slate-100 font-semibold truncate text-xs sm:text-sm leading-snug" title="${sanitizeText(file.name)}">${sanitizeText(title)}</p>
                 <div class="flex flex-wrap items-center gap-2 mt-1">
                   ${file.isOPM ? `<span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/30">OPM</span>` : ''}
-                  ${isAllowed ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm ${isFree ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'}"><i data-lucide="check" class="w-3.5 h-3.5"></i>${isFree ? 'Free Sample' : 'Unlocked'}</span>` : `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm"><i data-lucide="lock" class="w-3.5 h-3.5 fill-amber-300"></i>Bundle Only</span>`}
+                  ${isAllowed ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm ${isFree ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'}"><i data-lucide="check" class="w-3.5 h-3.5"></i>${isFree ? 'Free Sample' : 'Unlocked'}</span>` : `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm"><i data-lucide="lock" class="w-3.5 h-3.5 fill-amber-300"></i>Subscribe</span>`}
                   ${dateLabel ? `<span class="text-[11px] text-slate-400">Added: ${dateLabel}</span>` : ''}
                 </div>
               </div>
@@ -1293,7 +1348,7 @@
       grid.innerHTML = '';
 
       if (files.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-16 text-center text-slate-400 text-sm">No sheet music found matching your criteria.</div>`;
+        grid.innerHTML = `<div class="col-span-full py-16 text-center text-slate-400 text-sm">No sheet music found matching your search.</div>`;
         return;
       }
 
@@ -1304,26 +1359,26 @@
         const safeUrl = getSafeDownloadUrl(file.id);
         const clearPreviewUrl = getFirstPagePreviewUrl(file);
 
-        let guestActionBtn = `<button onclick="openBundleModal()" class="w-full py-2 px-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-95 cursor-pointer"><i data-lucide="package-open" class="w-3.5 h-3.5 fill-slate-950"></i><span>Avail Bundle</span></button>`;
+        let guestActionBtn = `<button onclick="openBundleModal()" class="w-full py-2.5 px-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-95 cursor-pointer"><i data-lucide="package-open" class="w-3.5 h-3.5 fill-slate-950"></i><span>Subscribe Here</span></button>`;
 
         const card = document.createElement('div');
-        card.className = "bg-slate-800/60 border border-slate-700/60 rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-lg " + (isAllowed ? "hover:border-slate-500 hover:-translate-y-0.5" : "opacity-90");
+        card.className = "bg-slate-800/60 border border-slate-700/60 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 shadow-lg " + (isAllowed ? "hover:border-slate-500 hover:-translate-y-0.5" : "opacity-95");
 
         card.innerHTML = `
           <div>
-            <div onclick="openFirstPageModal('${clearPreviewUrl}', '${encodeURIComponent(title)}', ${file.isOPM ? 'true' : 'false'})" class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-slate-950 mb-3 border border-slate-700/50 shadow-inner flex items-center justify-center cursor-pointer group" title="Click to view first page preview">
+            <div onclick="openFirstPageModal('${clearPreviewUrl}', '${encodeURIComponent(title)}', ${file.isOPM ? 'true' : 'false'})" class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-slate-950 mb-3 border border-slate-700/50 shadow-inner flex items-center justify-center cursor-pointer group" title="Click to view first page preview">
               <img src="${clearPreviewUrl}" alt="${sanitizeText(title)}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"/>
               <div class="w-full h-full hidden flex-col items-center justify-center text-slate-500 p-4 bg-slate-950"><i data-lucide="file-text" class="w-10 h-10 mb-2 stroke-1"></i><span class="text-xs">Sheet Preview</span></div>
               <div class="absolute top-2 right-2 flex items-center gap-1.5" onclick="event.stopPropagation()">
-                <button onclick="copySongLink('${title.replace(/'/g, "\\'")}', this)" class="p-1 bg-slate-900/80 hover:bg-slate-950 text-slate-300 hover:text-white rounded-md backdrop-blur border border-slate-700/60 transition-colors shadow" title="Copy direct link to this song"><i data-lucide="share-2" class="w-3 h-3"></i></button>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow flex items-center gap-1 ${isAllowed ? 'bg-emerald-500 text-slate-950' : 'bg-amber-500 text-slate-950'}"><i data-lucide="${isAllowed ? 'check' : 'lock'}" class="w-3.5 h-3.5"></i>${isAllowed ? (isFree ? 'Free' : 'Unlocked') : 'Bundle'}</span>
+                <button onclick="copySongLink('${title.replace(/'/g, "\\'")}', this)" class="p-1.5 bg-slate-900/80 hover:bg-slate-950 text-slate-300 hover:text-white rounded-lg backdrop-blur border border-slate-700/60 transition-colors shadow" title="Copy song link"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg shadow flex items-center gap-1 ${isAllowed ? 'bg-emerald-500 text-slate-950' : 'bg-amber-500 text-slate-950'}"><i data-lucide="${isAllowed ? 'check' : 'lock'}" class="w-3.5 h-3.5"></i>${isAllowed ? (isFree ? 'Free' : 'Unlocked') : 'Subscribe'}</span>
               </div>
               ${file.isOPM ? `<div class="absolute bottom-2 left-2"><span class="bg-amber-500/90 text-slate-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded shadow">OPM</span></div>` : ''}
             </div>
             <h2 class="font-semibold text-slate-100 text-sm leading-snug line-clamp-2 mb-3" title="${sanitizeText(file.name)}">${sanitizeText(title)}</h2>
           </div>
           <div class="pt-2 border-t border-slate-700/50">
-            ${isAllowed ? `<div class="grid grid-cols-2 gap-2"><a href="${file.webViewLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 py-1.5 px-2 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-medium rounded-lg transition-colors"><i data-lucide="eye" class="w-3.5 h-3.5"></i><span>View</span></a><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="attemptDownload(event, '${file.id}', '${encodeURIComponent(title)}')" class="inline-flex items-center justify-center gap-1 py-1.5 px-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium rounded-lg transition-colors shadow-sm"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Download</span></a></div>` : guestActionBtn}
+            ${isAllowed ? `<div class="grid grid-cols-2 gap-2"><a href="${file.webViewLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 py-2 px-2 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold rounded-xl transition-colors"><i data-lucide="eye" class="w-3.5 h-3.5"></i><span>View</span></a><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="attemptDownload(event, '${file.id}', '${encodeURIComponent(title)}')" class="inline-flex items-center justify-center gap-1 py-2 px-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition-colors shadow-sm"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Download</span></a></div>` : guestActionBtn}
           </div>
         `;
         grid.appendChild(card);
@@ -1358,10 +1413,10 @@
         const isAllowed = isFullAccess || isFree;
         const safeUrl = getSafeDownloadUrl(file.id);
 
-        let guestActionBtn = `<button onclick="closeTocModal(); openBundleModal();" class="p-1.5 bg-slate-700 hover:bg-slate-600 text-amber-400 rounded-md transition-colors" title="Avail Bundle"><i data-lucide="package-open" class="w-3.5 h-3.5"></i></button>`;
+        let guestActionBtn = `<button onclick="closeTocModal(); openBundleModal();" class="p-2 bg-slate-700 hover:bg-slate-600 text-amber-400 rounded-lg transition-colors" title="Subscribe Here"><i data-lucide="package-open" class="w-4 h-4"></i></button>`;
 
         return `
-          <div class="py-2.5 px-2 flex items-center justify-between gap-3 hover:bg-slate-700/40 rounded-lg transition-colors">
+          <div class="py-2.5 px-2 flex items-center justify-between gap-3 hover:bg-slate-700/40 rounded-xl transition-colors">
             <div class="flex items-center gap-3 min-w-0">
               <span class="text-[11px] font-mono text-slate-500 w-6 text-right shrink-0">${index + 1}.</span>
               <div class="truncate flex items-center gap-1.5">
@@ -1370,7 +1425,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              ${isAllowed ? `<a href="${file.webViewLink}" target="_blank" rel="noopener noreferrer" class="p-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-md transition-colors" title="View Preview"><i data-lucide="eye" class="w-3.5 h-3.5"></i></a><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="attemptDownload(event, '${file.id}', '${encodeURIComponent(title)}')" class="p-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md transition-colors shadow-sm" title="Download PDF"><i data-lucide="download" class="w-3.5 h-3.5"></i></a>` : guestActionBtn}
+              ${isAllowed ? `<a href="${file.webViewLink}" target="_blank" rel="noopener noreferrer" class="p-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg transition-colors" title="View Preview"><i data-lucide="eye" class="w-4 h-4"></i></a><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="attemptDownload(event, '${file.id}', '${encodeURIComponent(title)}')" class="p-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors shadow-sm" title="Download PDF"><i data-lucide="download" class="w-4 h-4"></i></a>` : guestActionBtn}
             </div>
           </div>
         `;
