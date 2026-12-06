@@ -120,15 +120,37 @@
           <span id="newUploadsCountBadge" class="bg-indigo-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full hidden">0</span>
         </button>
 
-        <div class="relative w-full sm:w-48">
-          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
-          <input 
-            type="text" 
-            id="searchInput" 
-            placeholder="Search sheets ..." 
-            class="w-full bg-slate-800 text-slate-100 placeholder-slate-400 text-xs sm:text-sm rounded-xl pl-9 pr-4 py-2 border border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-          />
+        <div class="flex items-center gap-1.5 w-full sm:w-auto">
+          <div class="relative flex-grow sm:w-56">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search sheets ..." 
+              class="w-full bg-slate-800 text-slate-100 placeholder-slate-400 text-xs sm:text-sm rounded-xl pl-9 pr-8 py-2 border border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+            />
+            <button 
+              type="button" 
+              id="clearSearchBtn" 
+              onclick="clearSearch()" 
+              title="Clear search" 
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-0.5 rounded-full hover:bg-slate-700 transition-colors cursor-pointer"
+            >
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <button 
+            type="button"
+            id="speakSearchBtn"
+            onclick="startVoiceSearch()"
+            title="Speak a song title or words to show matching first pages"
+            class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 rounded-xl text-xs transition-all shadow-md active:scale-95 cursor-pointer shrink-0"
+          >
+            <i data-lucide="mic" id="speakSearchIcon" class="w-4 h-4"></i>
+            <span id="speakSearchText">Speak</span>
+          </button>
         </div>
+        <span id="voiceSearchStatus" class="hidden w-full sm:w-auto text-xs font-medium text-emerald-300"></span>
       </div>
     </div>
   </header>
@@ -508,9 +530,125 @@
     let userMembershipStatus = "guest";
     let selectedLetterFilter = "ALL";
     let selectedSongbookIds = new Set();
+    let activeRecognition = null;
+    let isListeningVoice = false;
     
     // HARDCODED TO 0: Meta subscriptions completely terminated locally
     const metaMode = 0;
+
+    function updateClearSearchBtn() {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (!input || !clearBtn) return;
+      if (input.value && input.value.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) {
+        input.value = '';
+      }
+      updateClearSearchBtn();
+      setVoiceSearchStatus('');
+      renderSheets(getFilteredFiles());
+      if (input) input.focus();
+    }
+
+    function setVoiceSearchStatus(message, isError = false) {
+      const statusEl = document.getElementById('voiceSearchStatus');
+      if (!statusEl) return;
+      if (!message) {
+        statusEl.textContent = '';
+        statusEl.classList.add('hidden');
+        return;
+      }
+      statusEl.textContent = message;
+      statusEl.className = isError
+        ? 'w-full sm:w-auto text-xs font-medium text-amber-300'
+        : 'w-full sm:w-auto text-xs font-medium text-emerald-300';
+      statusEl.classList.remove('hidden');
+    }
+
+    function updateSpeakButtonUI(listening) {
+      isListeningVoice = listening;
+      const btn = document.getElementById('speakSearchBtn');
+      const textEl = document.getElementById('speakSearchText');
+      if (!btn || !textEl) return;
+
+      if (listening) {
+        btn.className = 'flex items-center gap-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-2 rounded-xl text-xs transition-all shadow-md active:scale-95 cursor-pointer shrink-0 animate-pulse';
+        textEl.textContent = 'Listening...';
+      } else {
+        btn.className = 'flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 rounded-xl text-xs transition-all shadow-md active:scale-95 cursor-pointer shrink-0';
+        textEl.textContent = 'Speak';
+      }
+      lucide.createIcons();
+    }
+
+    function startVoiceSearch() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        setVoiceSearchStatus('Voice search is not supported in this browser. Type the title in the search box.', true);
+        return;
+      }
+
+      if (isListeningVoice && activeRecognition) {
+        activeRecognition.stop();
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      activeRecognition = recognition;
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        updateSpeakButtonUI(true);
+        setVoiceSearchStatus('Listening... say the song title or words.');
+      };
+
+      recognition.onresult = (event) => {
+        const rawTranscript = event.results?.[0]?.[0]?.transcript || '';
+        const transcript = rawTranscript.replace(/[.,]+$/g, '').trim();
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput && transcript) {
+          searchInput.value = transcript;
+          updateClearSearchBtn();
+          selectedLetterFilter = 'ALL';
+          initAlphabetFilter();
+          renderSheets(getFilteredFiles());
+          setVoiceSearchStatus(`Showing first pages for "${transcript}"`);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        updateSpeakButtonUI(false);
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          setVoiceSearchStatus('Microphone access was blocked. Allow microphone permission or type in search.', true);
+        } else if (event.error === 'no-speech') {
+          setVoiceSearchStatus('No speech heard. Tap Speak and try again.', true);
+        } else {
+          setVoiceSearchStatus('Could not hear clearly. Try Speak again or type in search.', true);
+        }
+      };
+
+      recognition.onend = () => {
+        updateSpeakButtonUI(false);
+        activeRecognition = null;
+      };
+
+      try {
+        recognition.start();
+      } catch (err) {
+        updateSpeakButtonUI(false);
+        setVoiceSearchStatus('Unable to start microphone. Please type in the search box.', true);
+      }
+    }
 
     function initGenreRotator() {
       const textEl = document.getElementById('genreRotatorText');
@@ -1486,7 +1624,11 @@
     });
 
     document.getElementById('emailInput').addEventListener('focus', warmUpAppsScript, { once: true });
-    document.getElementById('searchInput').addEventListener('input', () => renderSheets(getFilteredFiles()));
+    
+    document.getElementById('searchInput').addEventListener('input', () => {
+      updateClearSearchBtn();
+      renderSheets(getFilteredFiles());
+    });
 
     async function init() {
       checkSavedLogin();
@@ -1497,7 +1639,9 @@
       const urlParams = new URLSearchParams(window.location.search);
       const queryParam = urlParams.get('q');
       if (queryParam) {
-        document.getElementById('searchInput').value = queryParam;
+        const input = document.getElementById('searchInput');
+        input.value = queryParam;
+        updateClearSearchBtn();
       }
 
       const statusMessage = document.getElementById('statusMessage');
