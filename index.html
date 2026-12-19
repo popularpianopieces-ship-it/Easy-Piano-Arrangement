@@ -584,7 +584,6 @@
     let activeRecognition = null;
     let isListeningVoice = false;
     let isRefreshingLibrary = false;
-    let isDownloadingAll = false;
     let visibleCardLimit = PAGE_SIZE_CARDS;
     let pdfLibPromise = null;
     let pdfJsPromise = null;
@@ -662,55 +661,20 @@
     }
 
     function handlePrimaryAccessAction() {
-      if (isFullAccess) {
-        downloadAllSheets();
-      } else {
-        openBundleModal();
-      }
-    }
-
-    async function downloadAllSheets() {
-      if (!isFullAccess) {
-        openBundleModal();
-        return;
-      }
-      if (isDownloadingAll) return;
-
-      const filtered = getFilteredFiles();
-      const targets = filtered.length > 0 ? filtered : allFiles;
-      if (targets.length === 0) {
-        alert("No sheet music files available to download.");
-        return;
-      }
-
-      const maxBatch = Math.min(targets.length, 30);
-      const confirmed = confirm(`Open/download ${maxBatch} sheet music files in new tabs?`);
-      if (!confirmed) return;
-
-      isDownloadingAll = true;
-      const headerText = document.getElementById('availBundleHeaderText');
-      const prevLabel = headerText ? headerText.textContent : "Download All";
-      if (headerText) headerText.textContent = "Downloading...";
-
-      for (let i = 0; i < maxBatch; i++) {
-        const file = targets[i];
-        window.open(getSafeDownloadUrl(file.id), '_blank', 'noopener,noreferrer');
-        trackDownload(file.id, encodeURIComponent(file.name));
-        await new Promise(resolve => setTimeout(resolve, 200));
-      }
-
-      isDownloadingAll = false;
-      if (headerText) headerText.textContent = prevLabel || "Download All";
+      openBundleModal();
     }
 
     function updateBundleModalState() {
       const monthlyCard = document.getElementById('monthlyOptionCard');
       const lifetimeLink = document.getElementById('lifetimeOptionLink');
+
       if (monthlyCard) {
         monthlyCard.setAttribute('aria-disabled', 'true');
         monthlyCard.classList.add('opacity-50', 'pointer-events-none', 'select-none');
       }
+
       if (lifetimeLink) {
+        lifetimeLink.href = 'https://ko-fi.com/s/a39b033712';
         lifetimeLink.removeAttribute('aria-disabled');
         lifetimeLink.classList.remove('opacity-50', 'pointer-events-none');
       }
@@ -1945,7 +1909,7 @@
           : `<button onclick="openBundleModal()" class="w-full py-2.5 px-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-95 cursor-pointer"><i data-lucide="package-open" class="w-3.5 h-3.5 fill-slate-950"></i><span>Subscribe Here</span></button>`;
 
         const statusBadgeLabel = isAllowed
-          ? (isFree ? 'Free' : 'Download All')
+          ? (isFree ? 'Free' : 'Unlocked')
           : (file.isBook ? 'Preview' : 'Subscribe');
 
         const card = document.createElement('div');
