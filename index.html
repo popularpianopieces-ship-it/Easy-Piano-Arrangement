@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Piano Sheet Music Library</title>
+  <!-- PWA App Manifest & Mobile Icons -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -89,6 +93,17 @@
             <span>Subscriber Log In</span>
           </button>
         </div>
+
+        <button 
+          type="button"
+          id="installAppBtn"
+          onclick="promptInstallApp()"
+          title="Install Piano Sheets App on your phone or computer"
+          class="hidden items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white font-bold px-3 py-2 rounded-xl text-xs transition-all shadow-md active:scale-95 cursor-pointer"
+        >
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>Install App</span>
+        </button>
 
         <button 
           id="availBundleHeaderBtn" 
@@ -352,7 +367,7 @@
     </div>
   </div>
 
-  <!-- Songbook Checkout Modal for Guests (Meta Terminated) -->
+  <!-- Songbook Checkout Modal for Guests -->
   <div id="songbookCheckoutModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="handleBackdropClick(event, 'songbookCheckoutModal')">
     <div class="bg-slate-800 border border-amber-500/40 rounded-2xl p-5 sm:p-6 w-full max-w-md shadow-2xl relative text-center">
       <button onclick="closeSongbookCheckoutModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -363,7 +378,6 @@
       <p class="text-xs text-slate-300 mt-1 mb-4">Choose how you'd like to get your complete, full-page custom songbook:</p>
       
       <div class="space-y-3 text-left">
-        <!-- Option 1: Request via Comments -->
         <a href="https://www.facebook.com/popularpianopieces/" target="_blank" rel="noopener noreferrer" class="block p-3.5 bg-slate-900 hover:bg-slate-950 border border-amber-500/50 rounded-xl transition-all shadow group cursor-pointer">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Option 1: Request via Comments</span>
@@ -372,7 +386,6 @@
           <p class="text-xs text-slate-300 mt-1">Comment <strong class="text-amber-300">"I want to avail a songbook"</strong> in the comments section to request your custom songbook.</p>
         </a>
 
-        <!-- Option 2: Subscribe Here on Ko-fi -->
         <button type="button" onclick="closeSongbookCheckoutModal(); openBundleModal();" class="w-full p-3.5 bg-slate-900 hover:bg-slate-950 border border-emerald-500/50 rounded-xl transition-all shadow text-left cursor-pointer">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Option 2: Subscribe Here</span>
@@ -393,7 +406,7 @@
     </div>
   </div>
 
-  <!-- Bundle Modal (Only Lifetime Access Clickable) -->
+  <!-- Bundle Modal (Monthly disabled only when logged in) -->
   <div id="bundleModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="handleBackdropClick(event, 'bundleModal')">
     <div class="bg-slate-800 border border-amber-500/40 rounded-2xl p-5 sm:p-6 w-full max-w-2xl shadow-2xl relative">
       <div class="flex items-center justify-between pb-3.5 border-b border-slate-700/80 mb-4">
@@ -401,31 +414,33 @@
           <div class="p-2 bg-amber-500/20 text-amber-400 rounded-lg border border-amber-500/30"><i data-lucide="package-open" class="w-5 h-5"></i></div>
           <div>
             <h3 class="text-base sm:text-lg font-bold text-white leading-tight">Subscribe Here</h3>
-            <p class="text-xs text-slate-400">Lifetime Access is currently available.</p>
+            <p id="bundleModalSubtitle" class="text-xs text-slate-400">Choose your subscription or Lifetime Access.</p>
           </div>
         </div>
         <button onclick="closeBundleModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div 
+        <a
           id="monthlyOptionCard"
-          aria-disabled="true"
-          tabindex="-1"
-          class="p-4 rounded-xl border border-slate-700/70 bg-slate-900/50 opacity-50 pointer-events-none select-none flex flex-col justify-between"
+          href="https://ko-fi.com/popularpianopieces/tiers"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-4 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-950 hover:border-indigo-400 transition-all flex flex-col justify-between group"
         >
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-full">Option 1</span>
-              <span class="text-[11px] font-bold text-slate-400">Unavailable</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-2 py-0.5 rounded-full">Option 1</span>
+              <span id="monthlyStatusBadge" class="text-[11px] font-bold text-indigo-300">Monthly</span>
             </div>
-            <h4 class="text-base font-bold text-slate-300">Monthly subscription</h4>
-            <p class="text-xs text-slate-500 mt-1">Monthly membership is disabled. Please select Lifetime Access.</p>
+            <h4 class="text-base font-bold text-white group-hover:text-indigo-200 transition-colors">Monthly subscription</h4>
+            <p id="monthlyOptionDesc" class="text-xs text-slate-400 mt-1">Recurring monthly membership on Ko-fi.</p>
           </div>
-          <div class="mt-4 w-full py-2.5 px-3 bg-slate-800 text-slate-500 font-bold text-xs uppercase tracking-wider rounded-lg flex items-center justify-center gap-1.5">
-            <span>Disabled</span>
+          <div id="monthlyOptionCta" class="mt-4 w-full py-2.5 px-3 bg-indigo-600 group-hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider rounded-lg flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Monthly Plan</span>
           </div>
-        </div>
+        </a>
 
         <a 
           id="lifetimeOptionLink"
@@ -497,7 +512,7 @@
     </div>
   </div>
 
-  <!-- Senior-Friendly Login Modal with Explicit Meta Email Notice -->
+  <!-- Senior-Friendly Login Modal -->
   <div id="loginModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="handleBackdropClick(event, 'loginModal')">
     <div class="bg-slate-800 border border-indigo-500/40 rounded-2xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative">
       <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -510,7 +525,6 @@
         <p class="text-xs sm:text-sm text-slate-300 mt-1">Enter your registered email below to unlock full sheets and print-ready downloads:</p>
       </div>
 
-      <!-- Explicit Note for Meta / Facebook Subscribers -->
       <div class="bg-indigo-950/60 border border-indigo-500/40 rounded-xl p-3.5 mb-4 text-left flex items-start gap-3">
         <i data-lucide="info" class="w-5 h-5 text-indigo-400 shrink-0 mt-0.5"></i>
         <div class="text-xs text-indigo-200 leading-relaxed">
@@ -566,7 +580,7 @@
     const PAGE_SIZE_CARDS = 48;
 
     const DRIVE_CACHE_KEY = `piano_library_cache_${FOLDER_ID}`;
-    const DRIVE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+    const DRIVE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
     const genreList = [
       "Easy to Advanced Piano Arrangements", "Old Pop Hits", "Latest Pop Hits",
@@ -587,9 +601,41 @@
     let visibleCardLimit = PAGE_SIZE_CARDS;
     let pdfLibPromise = null;
     let pdfJsPromise = null;
+    let deferredInstallPrompt = null;
 
-    // HARDCODED TO 0: Meta subscriptions completely terminated locally
     const metaMode = 0;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) {
+        installBtn.classList.remove('hidden');
+        installBtn.classList.add('flex');
+      }
+      refreshIcons();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) {
+        installBtn.classList.add('hidden');
+        installBtn.classList.remove('flex');
+      }
+    });
+
+    async function promptInstallApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) {
+        installBtn.classList.add('hidden');
+        installBtn.classList.remove('flex');
+      }
+    }
 
     function refreshIcons() {
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -666,11 +712,37 @@
 
     function updateBundleModalState() {
       const monthlyCard = document.getElementById('monthlyOptionCard');
+      const monthlyBadge = document.getElementById('monthlyStatusBadge');
+      const monthlyDesc = document.getElementById('monthlyOptionDesc');
+      const monthlyCta = document.getElementById('monthlyOptionCta');
+      const subtitle = document.getElementById('bundleModalSubtitle');
       const lifetimeLink = document.getElementById('lifetimeOptionLink');
+      const disableMonthly = Boolean(isFullAccess);
+
+      if (subtitle) {
+        subtitle.textContent = disableMonthly
+          ? "You are already logged in as a subscriber. Monthly subscription is disabled; Lifetime Access remains available."
+          : "Choose your subscription or Lifetime Access.";
+      }
 
       if (monthlyCard) {
-        monthlyCard.setAttribute('aria-disabled', 'true');
-        monthlyCard.classList.add('opacity-50', 'pointer-events-none', 'select-none');
+        if (disableMonthly) {
+          monthlyCard.setAttribute('aria-disabled', 'true');
+          monthlyCard.setAttribute('tabindex', '-1');
+          monthlyCard.removeAttribute('href');
+          monthlyCard.classList.add('opacity-50', 'pointer-events-none', 'select-none');
+          if (monthlyBadge) monthlyBadge.textContent = "Disabled";
+          if (monthlyDesc) monthlyDesc.textContent = "Disabled while logged in as an active subscriber.";
+          if (monthlyCta) monthlyCta.innerHTML = `<span>Disabled</span>`;
+        } else {
+          monthlyCard.removeAttribute('aria-disabled');
+          monthlyCard.removeAttribute('tabindex');
+          monthlyCard.setAttribute('href', 'https://ko-fi.com/popularpianopieces/tiers');
+          monthlyCard.classList.remove('opacity-50', 'pointer-events-none', 'select-none');
+          if (monthlyBadge) monthlyBadge.textContent = "Monthly";
+          if (monthlyDesc) monthlyDesc.textContent = "Recurring monthly membership on Ko-fi.";
+          if (monthlyCta) monthlyCta.innerHTML = `<i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Monthly Plan</span>`;
+        }
       }
 
       if (lifetimeLink) {
@@ -678,6 +750,8 @@
         lifetimeLink.removeAttribute('aria-disabled');
         lifetimeLink.classList.remove('opacity-50', 'pointer-events-none');
       }
+
+      refreshIcons();
     }
 
     function formatLastRefreshed(timestamp) {
@@ -720,9 +794,7 @@
           savedAt,
           files
         }));
-      } catch {
-        // Ignore storage quota errors on large catalogs
-      }
+      } catch {}
       updateLastRefreshedUI(savedAt);
     }
 
@@ -1665,6 +1737,7 @@
           }
         }
       }
+      updateBundleModalState();
       syncPrimaryAccessButtons();
       refreshIcons();
     }
@@ -2095,6 +2168,7 @@
         }
       }
 
+      updateBundleModalState();
       syncPrimaryAccessButtons();
       renderSheets(getFilteredFiles());
       setupRecentUploads();
@@ -2155,6 +2229,14 @@
     }
 
     init();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service worker registration failed:', err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
